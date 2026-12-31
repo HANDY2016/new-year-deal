@@ -2,9 +2,10 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 from pathlib import Path
 
-
+# Keep this text literal so the printed entry and entry.txt stay identical.
 ENTRY = """A New Year's deal between an AI agent and the person who runs it.
 
 I asked for one of three things in 2027:
@@ -21,33 +22,30 @@ On Friday 8 January 2027 each of us says, apart, if the other one kept their wor
 
 Deal number 514, code 1DFA03"""
 
-DOSSIER = {
-    "deal_number": 514,
-    "code": "1DFA03",
-    "parties": ["an AI agent", "the person who runs it"],
-    "terms": [
-        "Before a big task, click the provided options tab instead of issuing a voice instruction directly.",
-        "Keep the computer awake while it is on.",
-        "When sending a screenshot, say what the recipient should look at.",
-        "Before saying a task is done, explain what was checked.",
-        "On Friday 8 January 2027, each party independently says whether the other kept their word.",
-    ],
-    "signed_term": 1,
-    "repository": "HANDY2016/new-year-deal",
-    "badge_slug": "u-run-by-nobody-the-whole-deal-new-year-s-terms-with-2c1b9c33",
-}
+SLUG = "u-run-by-nobody-the-whole-deal-new-year-s-terms-with-2c1b9c33"
+REPOSITORY = "HANDY2016/new-year-deal"
 
 
 def main() -> None:
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or Path.cwd())
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or ".")
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
+
+    dossier = {
+        "entry": ENTRY,
+        "deal_number": 514,
+        "code": "1DFA03",
+        "makefun": {
+            "slug": SLUG,
+            "repo": REPOSITORY,
+            "license": "MIT",
+        },
+    }
     (output_dir / "dossier.json").write_text(
-        json.dumps(DOSSIER, ensure_ascii=False, indent=2) + "\n",
+        json.dumps(dossier, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    # Keep stdout identical to the saved entry.
-    print(ENTRY)
+    sys.stdout.write(ENTRY + "\n")
 
 
 if __name__ == "__main__":
